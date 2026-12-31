@@ -1,6 +1,6 @@
 # LinkCompare
 
-A small, dependency-free command-line tool for comparing how the same websites respond across two network connections (home Wi-Fi, a mobile hotspot, or a VPN).
+A small, dependency-free command-line and desktop dashboard tool for comparing how the same websites respond across two network connections (home Wi-Fi, a mobile hotspot, or a VPN).
 
 [Русская документация](README.ru.md)
 
@@ -8,7 +8,19 @@ A small, dependency-free command-line tool for comparing how the same websites r
 
 A bandwidth test alone doesn't tell you whether the websites you actually need are reachable. LinkCompare repeats light HTTP HEAD requests to the same targets, records results locally, and lets you compare reports after changing connections. Its intended audience is people diagnosing inconsistent connectivity on their own devices and networks. This is an early release; real-world feedback is welcome. There are no claimed download or adoption numbers.
 
-## Quick start
+## Desktop dashboard (v0.2)
+
+```sh
+python3 desktop.py
+```
+
+Open the local browser dashboard. Enter a connection name and up to three permitted websites, select the sample count and optional download test, and click **Run measurement**. Switch connections, run another test, then compare the saved reports. The dashboard can import and export compatible CLI JSON reports.
+
+The local HTTP/DNS/TLS probes run on your computer. The optional bandwidth test runs in your browser and uses Cloudflare's documented speed-test endpoint with four concurrent capped download streams and a 15-second deadline. Quick mode transfers up to 21 MB, Deep up to 101 MB, including a warmup. It measures actual bytes over elapsed time, not the physical maximum link speed. Cloudflare sees the test IP; LinkCompare itself has no analytics. Reports remain in browser local storage unless exported. The local server binds exclusively to loopback and checks Host, Origin and a random session token before accepting probe requests.
+
+For reproducible comparisons, use the same targets, test mode and conditions. Stop the local server with Ctrl+C.
+
+## Quick start (CLI)
 
 Requires Python 3.9 or newer. No packages or API keys needed.
 
@@ -50,7 +62,7 @@ A percentage change in the comparison is shown in percentage points (pp).
 
 Reports stay on your machine, and the tool has no telemetry. It does not record resolved IP addresses, cookies, credentials, or response bodies. Reports do retain the label, target URLs and timestamp; avoid sensitive labels or paths and review a report before sharing. Only probe services you are allowed to access. The default destinations are public example/reference sites; requests are sent directly, without using HTTP proxy environment settings. A system-level VPN still affects the OS network route.
 
-HEAD is deliberately lightweight and unsupported by some sites. An HTTP result is not proof of full service functionality. A 403 or 405 can mean the server rejected the probe even when the network is working. There is no redirect following, bandwidth measurement, packet-loss or ICMP measurement, censorship detection or IP geolocation. DNS lookup duration is controlled by the OS, not the socket timeout. Connection timeout applies per connection attempt, not the entire probe. A small sample is only a rough comparison; repeat the experiment at different times under similar conditions.
+HEAD is deliberately lightweight and unsupported by some sites. An HTTP result is not proof of full service functionality. A 403 or 405 can mean the server rejected the probe even when the network is working. The CLI does not follow redirects or measure bandwidth, packet loss, ICMP, censorship or IP geolocation. The desktop dashboard has an optional download throughput test. DNS lookup duration is controlled by the OS, not the socket timeout. Connection timeout applies per connection attempt, not the entire probe. A small sample is only a rough comparison; repeat the experiment at different times under similar conditions.
 
 ## Development
 
@@ -58,7 +70,7 @@ HEAD is deliberately lightweight and unsupported by some sites. An HTTP result i
 python3 -m unittest discover -s tests -v
 ```
 
-The tests use a local HTTP server or mocks and do not require any public network service.
+The Python tests use a local HTTP server or mocks and do not require any public network service. Optional JavaScript engine tests run with Node.js 18+: `node test_speed.mjs`.
 
 For problems, open an issue with Python version, OS, expected result and a sanitized report (never include passwords, tokens or private URLs). Contributions improving reproducibility, portability, or documentation are welcome.
 

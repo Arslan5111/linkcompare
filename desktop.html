@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="linkcompare-token" content="{{LOCAL_TOKEN}}"><meta name="theme-color" content="#f5f7fb"><title>LinkCompare Desktop</title><link rel="stylesheet" href="desktop.css"></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#125b53"/><path d="M5 18h8l4-9 5 18 4-9h5" fill="none" stroke="#adf9df" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LinkCompare</span><span class="version">DESKTOP 0.2</span></div><div class="private"><i></i> Local · no telemetry</div></header>
+<section class="intro"><p class="eyebrow">NETWORK DIAGNOSTICS</p><h1>Know your connection.</h1><p>Measure the websites that matter, compare two connections and keep the evidence.</p></section>
+<div class="layout">
+<aside class="card config"><div class="card-header"><h2>New measurement</h2><span class="pill">LOCAL</span></div>
+<label for="label">Connection name</label><input id="label" maxlength="80" value="Home Wi-Fi" placeholder="e.g. Mobile hotspot">
+<label for="targets">Websites <span>Up to 3, one per line</span></label><textarea id="targets" rows="3" spellcheck="false">example.com
+www.iana.org</textarea>
+<div class="two"><div><label for="samples">Samples</label><select id="samples"><option value="3">3</option><option value="5" selected>5</option><option value="10">10</option></select></div><div><label for="mode">Download test</label><select id="mode"><option value="none">Off</option><option value="quick" selected>Quick · 21 MB</option><option value="accurate">Deep · 101 MB</option></select></div></div>
+<p class="notice">Website probes run on your computer. The optional download test contacts Cloudflare Edge, which sees your IP. History is stored in this browser.</p>
+<button type="button" class="primary" id="start">Run measurement</button><button type="button" class="secondary hidden" id="stop">Cancel download</button><p class="message" id="status" role="status" aria-live="polite">Ready for your first test.</p><progress id="progress" max="100" value="0" aria-label="Progress" class="hidden"></progress>
+</aside>
+<section class="results">
+<div class="card hero"><div class="card-header"><div><div class="label">LATEST MEASUREMENT</div><h2 id="current">No data yet</h2></div><span class="pill neutral" id="time">—</span></div>
+<div class="metrics"><article class="speed-metric"><p>Download throughput</p><div><strong id="download">—</strong><span>Mbps</span></div><small id="download-note">Cloudflare Edge · optional</small></article><article><p>Median connect</p><div><strong id="connect">—</strong><span>ms</span></div><small>TCP / TLS</small></article><article><p>HTTP reachability</p><div><strong id="availability">—</strong><span>%</span></div><small>Target responses</small></article></div>
+<div class="divider"></div><div class="card-header"><h3>Response timeline</h3><span class="label">HTTP HEAD · ms</span></div><svg id="chart" viewBox="0 0 620 170" role="img" aria-label="Response latency chart"></svg><p class="footnote" id="timeline-note">Run a measurement to see the repeated responses.</p></div>
+<div class="card"><div class="card-header"><h2>Website diagnostics</h2><button class="text-btn" id="export" disabled type="button">Export JSON</button></div><div class="table-wrap"><table><thead><tr><th>Website</th><th>Response / 2xx–3xx</th><th>DNS</th><th>Connect</th><th>HTTP</th></tr></thead><tbody id="details"><tr><td colspan="5" class="empty">Run a measurement to see per-site results.</td></tr></tbody></table></div><p class="footnote">A 403 is an HTTP response, not proof the website works. Times are medians, not ping.</p></div>
+</section>
+</div>
+<section class="card compare"><div class="card-header"><div><p class="label">COMPARE</p><h2>Two connections, same targets</h2></div><button id="clear" class="text-btn" type="button">Clear history</button></div><div class="two"><div><label for="first">First report</label><select id="first"></select></div><div><label for="second">Second report</label><select id="second"></select></div></div><div id="comparison" class="comparison empty">Measure two connections to compare.</div><p id="compare-hint" class="footnote"></p></section>
+<section class="card"><div class="card-header"><h2>Saved measurements</h2><label class="text-btn file-label">Import CLI JSON<input type="file" id="import" accept=".json,application/json"></label></div><div id="history" class="empty">No saved measurements.</div></section>
+<footer>LinkCompare runs on your device. Measurements are indicative, not a physical line-rate guarantee. Use the same targets, mode and conditions when comparing.</footer>
+</main><script type="module" src="desktop.js"></script></body></html>

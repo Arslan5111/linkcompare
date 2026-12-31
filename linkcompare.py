@@ -14,7 +14,7 @@ import sys
 import time
 from urllib.parse import urlsplit, urlunsplit
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 DEFAULT_TARGETS = ("https://example.com/", "https://www.iana.org/")
 
 
